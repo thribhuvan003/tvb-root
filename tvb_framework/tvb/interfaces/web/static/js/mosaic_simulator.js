@@ -766,7 +766,7 @@ function _showMosaicEditorReadOnly(editor, response) {
  * its place. What was edited for the Subnetwork being left is kept: the server holds the draft of every
  * one. Once the user has moved on, the editor of the selected Subnetwork is only shown, locked.
  */
-function mosaicSelectSubnetwork(subnetworkId) {
+function mosaicSelectSubnetwork(subnetworkGid) {
     _queueMosaicRequest(function (done) {
         const dynamicsForm = document.getElementById(MOSAIC_DYNAMICS_STEP_URL);
         if (dynamicsForm === null) {
@@ -781,7 +781,7 @@ function mosaicSelectSubnetwork(subnetworkId) {
         doAjaxCall({
             type: "POST",
             url: "/burst/mosaic/select_subnetwork/",
-            data: {subnetwork_id: subnetworkId},
+            data: {subnetwork_gid: subnetworkGid},
             success: function (response) {
                 if (isReadOnly) {
                     _showMosaicEditorReadOnly(editor, response);
@@ -968,7 +968,7 @@ function mosaicSelectInterProjection() {
         return;
     }
     _postMosaicProjection("/burst/mosaic/select_inter_projection/",
-        {source_id: source.value, target_id: target.value}, "This Projection could not be opened.");
+        {source_gid: source.value, target_gid: target.value}, "This Projection could not be opened.");
 }
 
 /**
